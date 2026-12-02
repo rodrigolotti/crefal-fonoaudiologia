@@ -1,0 +1,73 @@
+CREFAL FONOAUDIOLOGIA - SITE (SPRINT 3)
+Rodando no Tomcat do XAMPP com banco MySQL
+=======================================
+
+ESTRUTURA DO PROJETO
+--------------------
+crefal/
+  index.html ........... O site inteiro em UMA página, dividida em seções:
+                         Home, Sobre, Serviços, FAQ e Contato (formulário).
+                         O menu leva para cada seção sem abrir outra página.
+  grava.jsp ............ Recebe o formulário e GRAVA na tabela contatos (INSERT)
+  consulta.jsp ......... Mostra as mensagens gravadas (SELECT) - área interna
+  css/estilo.css ....... Todo o visual do site
+  js/script.js ......... Menu do celular, FAQ, validação e máscara do formulário
+  img/ ................. Imagens em JPG (hero.jpg, sobre.jpg, icone.jpg)
+  banco/crefal.sql ..... Script que cria o banco "crefal" e a tabela "contatos"
+
+Os nomes dos campos do formulário seguem o modelo da aula:
+txtnome, txtemail, txttelefone, txtassunto, txtmensagem
+
+
+COMO RODAR
+----------
+1. Abra o XAMPP Control Panel e clique em "Start" no MySQL e no Tomcat.
+   (o Apache só é necessário para abrir o phpMyAdmin)
+
+2. A pasta do site precisa estar em:
+      C:\xampp\tomcat\webapps\crefal
+
+3. Crie o banco de dados (só na primeira vez):
+   - Ligue também o Apache e abra http://localhost/phpmyadmin
+   - Aba "Importar" > escolha banco/crefal.sql > "Executar"
+     (ou aba "SQL", cole o conteúdo do arquivo e execute)
+   - Vai aparecer o banco "crefal" com a tabela "contatos".
+
+4. Abra o site pelo Tomcat (porta 8080):
+      http://localhost:8080/crefal/
+
+5. Na seção Contato (último item do menu), preencha e envie o formulário.
+   A mensagem aparece:
+   - no phpMyAdmin: banco crefal > tabela contatos > Visualizar
+   - ou em: http://localhost:8080/crefal/consulta.jsp
+
+O driver do MySQL (mysql-connector-java-5.1.48.jar) já está na pasta
+C:\xampp\tomcat\lib, o mesmo usado no exemplo da aula (grava.jsp).
+
+IMPORTANTE: o formulário só grava se o site for aberto pelo
+http://localhost:8080/crefal/... Abrindo o .html direto (duplo clique),
+o JSP não roda.
+
+Se aparecer "Não foi possível enviar sua mensagem":
+- confira se o MySQL está ligado no XAMPP;
+- confira se o banco "crefal" e a tabela "contatos" foram criados;
+- o motivo exato do erro fica no log do Tomcat (botão "Logs" do Tomcat no XAMPP,
+  arquivo localhost.<data>.log).
+
+
+O QUE AINDA PRECISA CONFERIR COM A CLÍNICA
+------------------------------------------
+- Endereço completo (hoje está só "Guarulhos – SP"). Quando tiver a rua,
+  troque no index.html (seção Contato) e no mapa (o "q=" do link do iframe).
+- E-mail contato@crefal.com.br: veio do wireframe da Sprint 2. Confirme se ele
+  existe antes de publicar o site de verdade.
+- Facebook: o ícone está com link "#". Coloque o endereço da página da clínica
+  no index.html (procure por aria-label="Facebook").
+- Respostas do FAQ (convênios, duração das sessões).
+- Fotos reais da clínica: salve em img/ (em .jpg) e troque o nome no
+  <img src="..."> do index.html (hero.jpg e sobre.jpg).
+
+
+CORES (no início do css/estilo.css)
+-----------------------------------
+Verde: #335346   Caramelo: #b98b5a   Creme: #f7f4ee  (tiradas do logotipo)
